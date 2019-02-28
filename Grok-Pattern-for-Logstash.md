@@ -25,10 +25,10 @@ Key/Value 형태로 적재되며 패턴 문법은 다음과 같습니다.
 ```
 그리고 결과는 다음과 같습니다.
 ```java script
-"request" => "/request.do"
-"client" => "1.1.1.2"
+"request"  => "/request.do"
+"client"   => "1.1.1.2"
 "duration" => "0.027"
-"method" => "POST"
+"method"   => "POST"
 ```
 
 <br/>
