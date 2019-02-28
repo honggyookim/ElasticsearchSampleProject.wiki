@@ -13,3 +13,13 @@ Key/Value 형태로 적재되며 패턴 문법은 다음과 같습니다.
 ```java script
 %{NUMBER:duration} %{IP:client}
 ```
+
+다음과 같은 HTTP 요청이 있다고 가정하고 필드를 추출해보겠습니다.
+```java script
+/request.do 30.30.10.153 0.027
+```
+
+이것을 Grok 패턴을 적용하면
+```java script
+%{URIPATHPARAM:request} %{IP:client} %{NUMBER:duration}
+```
