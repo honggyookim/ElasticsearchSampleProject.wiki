@@ -69,3 +69,9 @@ output {
 
 * 서버에 2019-03-01-00의 로그 파일이 생성된되고 <br/>
   Grok 필터가 수행된다면 2019-03-01의 인덱스가 생성됩니다.
+
+<br/>
+
+##### Web Debuger
+1. [https://grokdebug.herokuapp.com/](https://grokdebug.herokuapp.com/)
+2. [http://grokconstructor.appspot.com/do/match](http://grokconstructor.appspot.com/do/match)
