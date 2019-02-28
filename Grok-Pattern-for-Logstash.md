@@ -78,5 +78,5 @@ output {
 
 <br/>
 
-> #### Reference Site
+> #### More Grok Patterns
 1. [https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns](https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns)
