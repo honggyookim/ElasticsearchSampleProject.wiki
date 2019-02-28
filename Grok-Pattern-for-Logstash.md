@@ -16,12 +16,19 @@ Key/Value 형태로 적재되며 패턴 문법은 다음과 같습니다.
 
 다음과 같은 HTTP 요청이 있다고 가정하고 필드를 추출해보겠습니다.
 ```java script
-/request.do 30.30.10.153 0.027 POST
+/request.do 1.1.1.2 0.027 POST
 ```
 
 이것을 Grok 패턴을 적용하면 다음과 같습니다.
 ```java script
 %{URIPATHPARAM:request} %{IP:client} %{NUMBER:duration} %{WORD:method}
+```
+그리고 결과는 다음과 같습니다.
+```java script
+"request" => "/request.do"
+"client" => "1.1.1.2"
+"duration" => "0.027"
+"method" => "POST"
 ```
 
 <br/>
