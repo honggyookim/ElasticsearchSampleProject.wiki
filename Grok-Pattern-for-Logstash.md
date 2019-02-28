@@ -79,4 +79,4 @@ output {
 <br/>
 
 > #### Reference Site
-1. [Site](https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns)
+1. [https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns](https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns)
