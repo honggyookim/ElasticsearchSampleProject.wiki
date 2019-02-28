@@ -16,10 +16,47 @@ Key/Value 형태로 적재되며 패턴 문법은 다음과 같습니다.
 
 다음과 같은 HTTP 요청이 있다고 가정하고 필드를 추출해보겠습니다.
 ```java script
-/request.do 30.30.10.153 0.027
+/request.do 30.30.10.153 0.027 POST
 ```
 
-이것을 Grok 패턴을 적용하면
+이것을 Grok 패턴을 적용하면 다음과 같습니다.
 ```java script
-%{URIPATHPARAM:request} %{IP:client} %{NUMBER:duration}
+%{URIPATHPARAM:request} %{IP:client} %{NUMBER:duration} %{WORD:method}
 ```
+
+> #### Logstash의 Config에 설정해보기
+* 서버에 매 시간마다 YYYY-MM-dd-HH 형식의 로그 파일이 생성된다고 가정하고<br/>
+  index는 로그 파일이 생성되는 날짜로 Elasticsearch에 전송해보겠습니다.
+
+```java script
+input {
+  file {
+    path => "/test/sample/*"
+    start_position => beginning
+  }
+}
+
+filter {
+  json {
+    source => "index"
+    remove_field => "index"
+  }
+  grok {
+    match => { "path", "${GREEDYDATA}/%{YEAR:year}-%{MONTHNUM:month}-%{MONTHDAY:days}-%{HOUR}" }
+  }
+}
+
+output {
+  stdout {
+    codec => rubydebug
+  }
+  elasticsearch {
+    hosts => ["1.1.1.1:9200"]
+    index => "%{year}-%{month}-%{days}"
+    index_type => "_doc"
+  }
+}
+```
+
+* 서버에 2019-03-01-00의 로그 파일이 생성된되고 <br/>
+  Grok 필터가 수행된다면 2019-03-01의 인덱스가 생성됩니다.
