@@ -2,11 +2,13 @@
 - 기본적인 구성은 `input{}`, `filter{}`, `output{}`으로 이루어집니다.
 ```java script
 input {
+  stdin {}
   // ...
 }
 filter {
   // ...
 }
 output {
+  stdout {}
   // ...
 }```
