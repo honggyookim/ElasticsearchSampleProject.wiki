@@ -93,3 +93,10 @@ output {
   index는 정적 이름을 짓거나 또는 특정한 패턴을 가져와서 동적으로 작성할 수 있습니다. <br/>
   document_type은 7.0에서 제거되어 더이상 사용할 수 없습니다. <br/>
   그 이전 버전까지는 '_doc'로 통일해서 사용할 것을 권장합니다.
+
+<br/>
+
+- 구성이 완료되면 구성 파일을 적용시켜 Logstash를 시작합니다.
+```java script
+./logstash -f sample.conf
+```
