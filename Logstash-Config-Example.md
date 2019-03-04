@@ -44,6 +44,25 @@ input {
 <br/>
 
 - `filter{}`는 들어온 데이터를 가공하는 역할을 합니다. 
+- 만약 어떤 데이터가 다음과 같이 들어왔다고 가정해봅시다.
+
+```java script
+...
+  "message": "{
+    \"date\": \"201709120590\",
+    \"max\": \"1000\",
+    \"locations\": 
+      [{
+        \"lat\": \"37.12611770687813\",
+        \"lon\": \"126.77791213876573\"}
+      ]}",
+  },
+  \"info\": \"GET /index.html 200 \"
+...
+```
+
+- 해당 데이터의 message 필드로부터 우리는 데이터를 추출해낼 수 있습니다.
+  그리고 messgae 필드의 데이터는 json 형식으로 되어있음을 알 수 있습니다.
 
 ```java script
 filter {
@@ -51,9 +70,11 @@ filter {
     source => 'message'
   }
   grok {
-    // grok 패턴은 Grok Pattern For Logstash 문서를 참고합니다.
+    // grok 패턴은 Grok Pattern for Logstash 문서를 참고합니다.
+    match => { 'info' => '{%WORD:Method} {%WORD:Request} {%NUMBER:ResponseCode}' }
   }
 }
 ```
 
 - `json{}` 필드는 json 형태의 데이터를 받게 되면 message 필드를 가공합니다.
+- `grok{}` 패턴으로 비정형 데이터로부터 원하는 자료를 수집하거나 삭제할 수도 있습니다.
