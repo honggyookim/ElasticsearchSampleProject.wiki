@@ -37,7 +37,7 @@ input {
 - start_beginning은 Logstash가 파일을 읽어들일 때 어디서부터 읽어들일지를 정의합니다.
   beginning와 end를 지원하며 기본값은 end입니다.
   중요한 것은 이 설정은 파일을 **최초**로 읽을 때만 적용되는 것으로 start_beginning로
-  하더라도 최초 실행 시에만 처음부터 읽어들이며 Logstash가 시작되면 sincedb에 내부적으로
-  offset을 저장하여 Logstash가 재시작되면 start_position에 상관없이 offset에 저장된
-  위치부터 읽어들입니다.
+  하더라도 최초 실행 시에만 처음부터 읽어들입니다. 
+  Logstash가 시작되면 sincedb에 내부적으로 offset을 저장하고 이후에 Logstash가 재시작되면 
+  start_position에 상관없이 offset에 저장된 위치부터 읽어들입니다.
   
