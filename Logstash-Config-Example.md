@@ -21,7 +21,7 @@ input {
     start_position => 'beginning'
   }
   file {
-    path => '/files/sample/syslog/*.log'
+    path => '/files/sample/syslog/*'
     type => 'syslog'
     start_position => 'beginning'
   }
@@ -34,3 +34,10 @@ input {
 - path에서는 *.log와 같이 확장자를 지정해도 되고, *로 처리함으로써 
   모든 파일을 대상으로 할 수도 있습니다.
 - file이 아닌 Filebeat와 같은 Beats로부터 데이터를 전송받을 수도 있습니다.
+- start_beginning은 Logstash가 파일을 읽어들일 때 어디서부터 읽어들일지를 정의합니다.
+  beginning와 end를 지원하며 기본값은 end입니다.
+  중요한 것은 이 설정은 파일을 **최초**로 읽을 때만 적용되는 것으로 start_beginning로
+  하더라도 최초 실행 시에만 처음부터 읽어들이며 Logstash가 시작되면 sincedb에 내부적으로
+  offset을 저장하여 Logstash가 재시작되면 start_position에 상관없이 offset에 저장된
+  위치부터 읽어들입니다.
+  
