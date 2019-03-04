@@ -79,7 +79,7 @@ filter {
 - `json{}` 필드는 json 형태의 데이터를 받게 되면 message 필드를 가공합니다.
 - `grok{}` 패턴으로 비정형 데이터로부터 원하는 자료를 수집하거나 삭제할 수도 있습니다.
 
-``java script
+```java script
 output {
   elasticsearch {
     hosts => 'elasticsearch ip:9200'
