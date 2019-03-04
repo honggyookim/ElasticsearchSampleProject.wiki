@@ -41,3 +41,19 @@ input {
   Logstash가 시작되면 sincedb에 내부적으로 offset을 저장하고 이후에 Logstash가 재시작되면 
   start_position에 상관없이 offset에 저장된 위치부터 읽어들입니다.
   
+<br/>
+
+- `filter{}`는 들어온 데이터를 가공하는 역할을 합니다. 
+
+```java script
+filter {
+  json {
+    source => 'message'
+  }
+  grok {
+    // grok 패턴은 Grok Pattern For Logstash 문서를 참고합니다.
+  }
+}
+```
+
+- `json{}` 필드는 json 형태의 데이터를 받게 되면 message 필드를 가공합니다.
