@@ -71,7 +71,7 @@ filter {
   }
   grok {
     // grok 패턴은 Grok Pattern for Logstash 문서를 참고합니다.
-    match => { 'info' => '{%WORD:Method} {%WORD:Request} {%NUMBER:ResponseCode}' }
+    match => { 'info' => '{%WORD:Method} {%URIPATHPARAM:Request} {%NUMBER:ResponseCode}' }
   }
 }
 ```
