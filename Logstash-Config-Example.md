@@ -1,4 +1,4 @@
-> **** Logstash의 환경 설정은 conf 파일에 구성합니다.
+> #### Logstash의 환경 설정은 conf 파일에 구성합니다.
 - 기본적인 구성은 `input{}`, `filter{}`, `output{}`으로 이루어집니다.
 ```java script
 input {
@@ -61,8 +61,8 @@ input {
 ...
 ```
 
-- 해당 데이터의 message 필드로부터 우리는 데이터를 추출해낼 수 있습니다.
-  그리고 messgae 필드의 데이터는 json 형식으로 되어있음을 알 수 있습니다.
+- 해당 데이터의 message 필드로부터 우리는 데이터를 추출해낼 수 있습니다. <br/>
+  그리고 message 필드의 데이터는 json 형식으로 되어있음을 알 수 있습니다.
 
 ```java script
 filter {
@@ -78,3 +78,18 @@ filter {
 
 - `json{}` 필드는 json 형태의 데이터를 받게 되면 message 필드를 가공합니다.
 - `grok{}` 패턴으로 비정형 데이터로부터 원하는 자료를 수집하거나 삭제할 수도 있습니다.
+
+``java script
+output {
+  elasticsearch {
+    hosts => 'elasticsearch ip:9200'
+    index => 'index name'
+    document_type => '_doc'
+  }
+}
+```
+
+- output에서는 elasticsearch로 받은 데이터를 가공하여 전송합니다. <br/>
+  index는 정적 이름을 짓거나 또는 특정한 패턴을 가져와서 동적으로 작성할 수 있습니다. <br/>
+  document_type은 7.0에서 제거되어 더이상 사용할 수 없습니다. <br/>
+  그 이전 버전까지는 '_doc'로 통일해서 사용할 것을 권장합니다.
