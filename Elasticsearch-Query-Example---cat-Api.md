@@ -22,7 +22,7 @@
 /_cat/aliases                     
 /_cat/aliases/{alias}
 /_cat/thread_pool                  // 클러스터당 노드별 쓰레드풀 정보
-/_cat/thread_pool/{thread_pools}   // 클러스터당 노드별 단일 또는 다중 쓰레드풀에 대한 쓰레드풀 정보
+/_cat/thread_pool/{thread_pools}   // 단일 또는 다중 쓰레드풀에 속한 쓰레드풀 정보
 /_cat/plugins                      // 각 노드에 설치된 플러그인
 /_cat/fielddata                    // 필드 데이터 캐시 크기
 /_cat/fielddata/{fields}           // 개별 필드의 필드 데이터 캐시 크기
