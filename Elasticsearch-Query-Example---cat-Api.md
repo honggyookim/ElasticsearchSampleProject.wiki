@@ -46,3 +46,11 @@
              없어서 primary 샤드에 문제가 생기면 데이터 유실이 발생할 수 있음
   - red : 일부 혹은 모든 인덱스의 primary/replicas 샤드가 정상적으로 동작하고 있지 않은 상태<br/>
           쓰기/읽기가 정상적으로 동작하지 않으며, 데이터의 유실이 발생할 수 있음
+
+- indices
+```java script
+localhost:9200/_cat/indices                 // 모든 인덱스 정보
+localhost:9200/_cat/indices?v               // 모든 인덱스 정보 - 컬럼 포함
+localhost:9200/_cat/indices?v&s=index       // index 이름으로 정렬
+localhost:9200/_cat/indices?v&s=index:desc  // index 이름으로 역순 정렬
+```
