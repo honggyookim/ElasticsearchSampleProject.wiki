@@ -40,4 +40,18 @@
 
 ```
 
+- 전체 documents에서 원하는 field만 결과로 가져오거나 제외할 수 있습니다.
+```java script
+{
+  "_source": {
+    "includes": [ "field1", "field2" ],
+    "excludes": [ "*.description" ]
+  },
+  "query": {
+    "term": {
+      "field": "content"
+    }
+  }
+}
+```
 ##### 계속 업데이트 됩니다.
